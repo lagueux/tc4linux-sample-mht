@@ -21,8 +21,6 @@
 #include <chrono>
 #include <cstdint>
 #include <filesystem>
-#include <fstream>
-#include <iterator>
 #include <limits>
 #include <optional>
 #include <random>
@@ -197,10 +195,7 @@ TEST_CASE("Adversarial: repository carries zero internal fault-injection knobs",
     REQUIRE(scanned.size() >= 10U);
 
     for (const fs::path &file : scanned) {
-        std::ifstream in(file, std::ios::binary);
-        REQUIRE(in.good());
-        const std::string text((std::istreambuf_iterator<char>(in)),
-                               std::istreambuf_iterator<char>());
+        const std::string text = readBytes(file).toStdString();
         INFO(file.string());
         CHECK(text.find(forbidden) == std::string::npos);
         CHECK(text.find(envLookup) == std::string::npos);
@@ -210,9 +205,7 @@ TEST_CASE("Adversarial: repository carries zero internal fault-injection knobs",
 TEST_CASE("Adversarial: build links only Qt6::Core and tc4::pluginsdk 1.0.0",
           "[adversarial][hygiene]") {
     const fs::path root = TC4_SAMPLE_MHT_SOURCE_DIR;
-    std::ifstream in(root / "CMakeLists.txt");
-    REQUIRE(in.good());
-    const std::string cmake((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    const std::string cmake = readBytes(root / "CMakeLists.txt").toStdString();
 
     CHECK(cmake.find("find_package(Qt6 REQUIRED COMPONENTS Core)") != std::string::npos);
     CHECK(cmake.find("find_package(tc4pluginsdk 1.0 CONFIG") != std::string::npos);
@@ -231,9 +224,7 @@ TEST_CASE("Adversarial: build links only Qt6::Core and tc4::pluginsdk 1.0.0",
 
     // The shipped executable's dynamic section names libQt6Core only.
     const fs::path exe = fs::path(TC4_SAMPLE_MHT_BUNDLE_DIR) / "Contents" / "Linux" / "Mht";
-    std::ifstream bin(exe, std::ios::binary);
-    REQUIRE(bin.good());
-    const std::string image((std::istreambuf_iterator<char>(bin)), std::istreambuf_iterator<char>());
+    const std::string image = readBytes(exe).toStdString();
     CHECK(image.find("libQt6Core.so.6") != std::string::npos);
     for (const char *forbiddenLib : {"libQt6Gui.so", "libQt6Widgets.so", "libQt6Network.so",
                                      "libQt6Xml.so", "libQt6Concurrent.so", "libQt6DBus.so"}) {
