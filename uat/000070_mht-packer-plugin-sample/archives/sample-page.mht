@@ -1,0 +1,86 @@
+From: <Saved by tc4linux UAT 000070>
+Subject: MHT packer sample page
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----=_UAT_000070_Boundary"
+
+This is a multi-part message in MIME format.
+
+------=_UAT_000070_Boundary
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://example.com/uat/index.html
+
+<!DOCTYPE html>
+<html><head><link rel=3D"stylesheet" href=3D"styles/main.css"></head>=
+<body><h1>Caf=C3=A9 UAT 000070</h1><img src=3D"images/pixel.png"></body></html>
+------=_UAT_000070_Boundary
+Content-Type: text/css
+Content-Transfer-Encoding: 8bit
+Content-Location: https://example.com/uat/styles/main.css?v=7#top
+
+body {
+  font-family: sans-serif;
+}
+h1 { color: #036; }
+------=_UAT_000070_Boundary
+Content-Type: text/html
+Content-Transfer-Encoding: base64
+Content-Location: caf%C3%A9.html
+
+PHA+Q2Fmw6kgcGFnZTwvcD4=
+------=_UAT_000070_Boundary
+Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Content-Location: a%23b.txt
+
+hash # content
+------=_UAT_000070_Boundary
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+Content-Location: what%3F.txt
+
+question =3F content
+------=_UAT_000070_Boundary
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Location: 100%25.txt
+
+cGVyY2VudCAlIGNvbnRlbnQ=
+------=_UAT_000070_Boundary
+Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Content-Location: latin1-caf%E9.txt
+
+latin-1 location
+------=_UAT_000070_Boundary
+Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Content-Location: sentinel-no-newline.txt
+
+SENTINEL-NO-TRAILING-NEWLINE
+------=_UAT_000070_Boundary
+Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Content-Location: lf-ending.txt
+
+ends-with-lf
+
+------=_UAT_000070_Boundary
+Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Content-Location: crlf-ending.txt
+
+ends-with-crlf
+
+------=_UAT_000070_Boundary
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Location: https://example.com/uat/images/pixel.png
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP438AAAAQBAYDFKhhd
+AAAAAElFTkSuQmCC
+------=_UAT_000070_Boundary--
+
+epilogue ignored by parsers

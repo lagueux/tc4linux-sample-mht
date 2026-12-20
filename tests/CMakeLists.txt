@@ -18,6 +18,8 @@ add_executable(mht_tests
   mht_archive_tests.cpp
   mht_packer_plugin_tests.cpp
   plugin_server_integration_tests.cpp
+  mht_adversarial_tests.cpp
+  plugin_server_adversarial_tests.cpp
 )
 set_target_properties(mht_tests PROPERTIES
   CXX_STANDARD 23
@@ -34,6 +36,7 @@ add_dependencies(mht_tests Mht)
 target_compile_definitions(mht_tests
   PRIVATE
     TC4_SAMPLE_MHT_BUNDLE_DIR="$<TARGET_FILE_DIR:Mht>/Mht.tc4lplugin"
+    TC4_SAMPLE_MHT_SOURCE_DIR="${PROJECT_SOURCE_DIR}"
 )
 
 include(Catch)
