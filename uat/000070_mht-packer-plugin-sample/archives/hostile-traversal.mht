@@ -1,0 +1,29 @@
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="HOSTILE_000070"
+
+--HOSTILE_000070
+Content-Type: text/plain
+Content-Location: %2e%2e/%2e%2e/secret.txt
+
+secret
+--HOSTILE_000070
+Content-Type: text/plain
+Content-Location: foo%5C..%5Cbar.txt
+
+backslash
+--HOSTILE_000070
+Content-Type: text/plain
+Content-Location: evil%00.txt
+
+nul
+--HOSTILE_000070
+Content-Type: text/plain
+Content-Location: %252e%252e/x.txt
+
+double-encoded
+--HOSTILE_000070
+Content-Type: text/plain
+Content-Location: /etc/passwd
+
+absolute
+--HOSTILE_000070--

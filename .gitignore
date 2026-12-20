@@ -1,8 +1,10 @@
 # Build outputs & packaged bundles
 build/
+build-*/
 dist/
 cmake-build-*/
 compile_commands.json
+*.tc4lplugin/
 *.tcplugin/
 
 # IDE / OS / local tooling state

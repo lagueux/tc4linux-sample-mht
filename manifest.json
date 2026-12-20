@@ -1,0 +1,9 @@
+{
+  "id": "com.tc4linux.sample.mht",
+  "displayName": "MHTML archives (sample)",
+  "version": "1.0.0",
+  "minHostVersion": "1.0.0",
+  "types": ["packer"],
+  "extensions": ["mht", "mhtml"],
+  "executable": "Mht"
+}
